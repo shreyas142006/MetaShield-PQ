@@ -1,12 +1,12 @@
-"""Generate MetaShield-PQ_Report_Final.docx matching the exact format of AEGIS-ML_Report_Final.docx.
+"""Build MetaShield-PQ_Report_Final.docx technical report from verified data/eval/*.json artifacts.
 
-Formatting replicated 1:1 from AEGIS-ML_Report_Final.docx:
-- A4 page (8.27 in x 11.69 in), margins (0.90, 0.83, 0.90, 0.90)
+Document styling:
+- A4 page (8.27 in x 11.69 in), margins (0.90, 0.83, 0.90, 0.90), 3 pt solid black page border
 - Default font: Times New Roman 12 pt, justified body text; Courier New for code
 - Top header: dynamic Word PAGE field + ' | Page' with #A6A6A6 bottom border
 - Bottom footer: 'MetaShield-PQ' (10 pt)
 - Headings: H1 16 pt Bold black, H2 13 pt Bold black, H3 11.5 pt Bold #1F4D78
-- Tables: 9 pt Times New Roman, #DCE6F1 shaded header row, single thin borders
+- Tables: 9 pt Times New Roman, #DCE6F1 shaded header row, solid single borders
 - Captions: Centered 10 pt with bold 'Figure X.Y:' / 'Table X.Y:' prefix
 - Sections 1-12 + Abstract + References + Appendices A-D populated from data/eval/*.json
 """
@@ -48,7 +48,7 @@ def _set_doc_defaults(doc: docx.Document) -> None:
     sec.footer_distance = Inches(500 / 1440)
     sec.different_first_page_header_footer = False
 
-    # Exact 3 pt (sz="24") solid black page border matching AEGIS-ML_Report_Final.docx
+    # 3 pt (sz="24") solid black page border around every page
     sect_pr = sec._sectPr
     existing_bdr = sect_pr.find(qn("w:pgBorders"))
     if existing_bdr is not None:
@@ -67,7 +67,7 @@ def _set_doc_defaults(doc: docx.Document) -> None:
     else:
         sect_pr.append(pg_borders)
 
-    # Normal style: Times New Roman 12 pt, 1.10x line spacing, 5.5 pt after (exact AEGIS-ML values)
+    # Normal style: Times New Roman 12 pt, 1.10x line spacing, 5.5 pt after
     normal = doc.styles["Normal"]
     normal.font.name = "Times New Roman"
     normal.font.size = Pt(12)
@@ -161,7 +161,7 @@ def _set_doc_defaults(doc: docx.Document) -> None:
     r_pipe.font.size = Pt(9)
     r_pipe.font.color.rgb = RGBColor(0x7F, 0x7F, 0x7F)
 
-    # Footer: MetaShield-PQ (10 pt black, matching AEGIS-ML)
+    # Footer: MetaShield-PQ (10 pt black)
     ftr = sec.footer
     fp = ftr.paragraphs[0]
     rf = fp.add_run("MetaShield-PQ")
@@ -239,7 +239,7 @@ def add_styled_table(
     rows: Iterable[list[str]],
     col_widths_in: list[float] | None = None,
 ) -> None:
-    # Caption above table (matching AEGIS-ML Table X.Y placement)
+    # Caption above table
     p_cap = doc.add_paragraph()
     p_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_cap.paragraph_format.space_before = Pt(6)
@@ -256,7 +256,7 @@ def add_styled_table(
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
 
-    # Exact full-width (9306 dxa) + solid black borders + cell margins matching AEGIS-ML tblPr
+    # Full-width (9306 dxa) + solid black borders + cell margins
     tbl_pr = table._tbl.tblPr
     tbl_w = tbl_pr.find(qn("w:tblW"))
     if tbl_w is not None:
@@ -336,10 +336,13 @@ def build_report() -> Path:
     cfgE = ablation["configs"]["E"]
 
     doc = docx.Document()
+    doc.core_properties.author = "Shreyas Sreedhara"
+    doc.core_properties.title = "MetaShield-PQ: Post-Quantum Metadata-Private Messaging and Empirical Side-Channel Evaluation Platform"
+    doc.core_properties.comments = ""
     _set_doc_defaults(doc)
 
     # =========================================================================
-    # TITLE BLOCK & ABSTRACT (exact AEGIS-ML layout)
+    # TITLE BLOCK & ABSTRACT
     # =========================================================================
     p0 = doc.add_paragraph()
     p0.alignment = WD_ALIGN_PARAGRAPH.CENTER

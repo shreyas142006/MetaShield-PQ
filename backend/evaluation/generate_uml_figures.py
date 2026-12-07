@@ -1,4 +1,4 @@
-"""Generate remaining UML & architecture diagrams matching AEGIS-ML's figure suite."""
+"""Generate UML & architecture diagrams for the MetaShield-PQ technical report."""
 
 from __future__ import annotations
 
@@ -249,7 +249,7 @@ def draw_deployment():
          "Private keys in RAM\n@noble/post-quantum\nWebCrypto AES-GCM", fc="#dbeafe", ec="#1d4ed8", fs=8.6)
     _box(ax, 0.29, 0.16, 0.26, 0.66, "", fc="#f0fdf4", ec="#15803d", lw=1.5)
     ax.text(0.42, 0.78, "Frontend Hosting (Vite / Vercel)", ha="center", fontsize=8.8, fontweight="bold", color="#15803d")
-    _box(ax, 0.315, 0.52, 0.21, 0.19, "Static React 19 SPA", "4-View Dashboard\nVensa Architectural UI", fc="white", ec="#15803d", fs=8)
+    _box(ax, 0.315, 0.52, 0.21, 0.19, "Static React 19 SPA", "4-View Dashboard\nArchitectural HUD", fc="white", ec="#15803d", fs=8)
     _box(ax, 0.315, 0.23, 0.21, 0.22, "Reverse Proxy Rules", "/api/* -> FastAPI :8010\n/ws/*  -> WSS Relay", fc="white", ec="#15803d", fs=8)
 
     _box(ax, 0.63, 0.12, 0.34, 0.76, "", fc="#fff8f6", ec="#b91c1c", lw=1.5)

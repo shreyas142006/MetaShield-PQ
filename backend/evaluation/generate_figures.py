@@ -16,7 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 EVAL_DIR = PROJECT_ROOT / "data" / "eval"
 FIG_DIR = PROJECT_ROOT / "docs" / "figures"
 
-# Clean academic light-background styling matching AEGIS-ML report aesthetics
+# Clean academic light-background styling for technical report charts
 plt.rcParams.update(
     {
         "font.family": "DejaVu Sans",
