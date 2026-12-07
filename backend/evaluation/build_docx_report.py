@@ -397,8 +397,8 @@ def build_report() -> Path:
         f"(statistically matching the 20.0% random-chance floor), reduced wire-size Mutual Information to {cfgE['mi_size_bits']:.4f} bits, "
         f"and lowered relay sender attribution to 20.0%, at a quantified trade-off of {cfgE['bandwidth_overhead_x']:.2f}x bandwidth "
         f"and +{cfgE['mean_added_latency_ms']:.1f} ms shaping delay. Bounded-queue admission sustained 39,566 to 50,958 events per "
-        f"second with zero unexplained event loss in every workload, and all 19 automated tests (14 Python, 5 TypeScript) plus "
-        f"live 10/10 browser functional checks pass. The traffic-analysis results are synthetic and do not represent live enterprise "
+        f"second with zero unexplained event loss in every workload, and all 20 automated tests (14 Python, 6 TypeScript) plus "
+        f"live 11/11 browser functional checks pass. The traffic-analysis results are synthetic and do not represent live enterprise "
         f"WAN captures; all limitations are stated openly.",
     )
     add_body(
@@ -491,7 +491,7 @@ def build_report() -> Path:
         "generation; zero-knowledge FastAPI REST/WebSocket relay; bounded async queue with HTTP 429 back-pressure and redacted "
         "DLQ; constant-time admin authentication; opt-in Active Attacker Simulator (Bit-Flip, AAD Tamper, Replay, MITM Swap); "
         "5-config session-grouped traffic-analysis ablation suite; per-stage crypto and queue load benchmarks; four-view React 19 "
-        "SPA with JSON/CSV exports; and 19 automated tests. ",
+        "SPA with JSON/CSV exports; Docker/Render/Vercel deployment manifests; and 20 automated tests. ",
         bold_prefix="In scope: ",
     )
     add_body(
@@ -799,7 +799,7 @@ def build_report() -> Path:
     doc.add_heading("6.1 Frontend Implementation", level=2)
     add_body(
         doc,
-        "The client is a React 19 + TypeScript single-page application bundled with Vite 6 (115.5 KB gzipped JS, 5.0 KB CSS). "
+        "The client is a React 19 + TypeScript single-page application bundled with Vite 6 (115.9 KB gzipped JS, 5.0 KB CSS). "
         "It uses @noble/post-quantum (FIPS 203 ML-KEM-768), @noble/curves (Ed25519/X25519), @noble/hashes (HKDF/HMAC/SHA-256), "
         "and browser Web Crypto (crypto.subtle AES-256-GCM). Styled in a sharp 0px architectural HUD with an etched isometric "
         "drafting grid, a top-left 3-axis PQ logo box, a stepped 7-column NAV curtain overlay, and four operational views: "
@@ -924,7 +924,7 @@ def build_report() -> Path:
     doc.add_heading("7.4 Test Results", level=2)
     add_body(
         doc,
-        "All 19 automated unit/integration tests (14 backend, 5 frontend) pass cleanly in under 2 seconds, the TypeScript "
+        "All 20 automated unit/integration tests (14 backend, 6 frontend) pass cleanly in under 2.5 seconds, the TypeScript "
         "production build compiles with zero errors, and all 10 live interactive browser workflows (Reset Keys, Configs A/B/E, "
         "PQ Re-Key, matching Safety Numbers, decoy chaff, all 4 active attacks + post-tamper rollback, Wire Inspector JSON "
         "expansion, Single/Dual mode, stepped NAV curtain, and JSON/CSV exports) passed with zero browser console errors.",
@@ -1238,21 +1238,22 @@ def build_report() -> Path:
     doc.add_heading("Appendix A: Repository Structure", level=2)
     add_code_block(
         doc,
-        "a:\\Cryptography\\\n"
-        "  README.md   SECURITY.md   .gitignore\n"
+        "MetaShield-PQ/\n"
+        "  README.md   SECURITY.md   .gitignore   docker-compose.yml   render.yaml\n"
         "  backend/\n"
         "    app/                 main.py, models.py, verify.py, database.py, security.py, queue.py, relay.py\n"
         "    crypto_suite/        protocol.py (Hybrid PQXDH + Double Ratchet), benchmarks.py\n"
         "    privacy/             padding.py (Padme/Fixed-Cell), sealed_sender.py, shaper.py (Configs A-E)\n"
-        "    evaluation/          traffic_benchmark.py, performance_suite.py, generate_figures.py,\n"
-        "                         generate_uml_figures.py, build_docx_report.py\n"
+        "    evaluation/          traffic_benchmark.py, performance_suite.py, render_publication_figures.py,\n"
+        "                         build_docx_report.py\n"
         "    tests/               test_protocol.py, test_api.py, test_privacy_and_queue.py (14 tests)\n"
-        "    requirements.txt\n"
+        "    Dockerfile           requirements.txt   .env.example\n"
         "  frontend/\n"
-        "    src/crypto/          primitives.ts, pqxdh.ts, ratchet.ts, privacy.ts, client.ts, crypto.test.ts\n"
+        "    src/crypto/          primitives.ts, pqxdh.ts, ratchet.ts, privacy.ts, client.ts, crypto.test.ts (6 tests)\n"
         "    src/components/      ChatPane, WireInspector, RatchetGraph, AttackBar, SafetyNumberModal,\n"
         "                         TrafficLabView, MetadataGraphView, AuditReportsView\n"
-        "    src/App.tsx          4-View Architectural SPA + Stepped NAV Curtain\n"
+        "    src/App.tsx          4-View Architectural SPA + Stepped NAV Curtain + Auto Chaff (1.25 Hz)\n"
+        "    Dockerfile           nginx.conf   vercel.json   vite.config.ts   .env.example\n"
         "  data/eval/             ablation_report.json, performance_benchmarks.json, queue_load_report.json\n"
         "  docs/                  METASHIELD_PQ_REPORT.md, MetaShield-PQ_Report_Final.docx, figures/*.png",
     )
