@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: metashield-pq-relay
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: METASHIELD_ENV
+        value: production
+      - key: METASHIELD_REQUIRE_ADMIN_AUTH
+        value: "1"
+      - key: METASHIELD_ADMIN_KEY
+        generateValue: true
+      - key: METASHIELD_QUEUE_MAX_SIZE
+        value: "1000"
+      - key: METASHIELD_QUEUE_WORKERS
+        value: "2"
+      - key: METASHIELD_CORS_ORIGINS
+        sync: false

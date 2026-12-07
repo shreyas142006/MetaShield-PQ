@@ -1,0 +1,65 @@
+{
+  "iterations": 30,
+  "stages": {
+    "x25519_exchange": {
+      "median_ms": 0.0194,
+      "mean_ms": 0.0195,
+      "p95_ms": 0.02
+    },
+    "ed25519_sign_verify": {
+      "median_ms": 0.0656,
+      "mean_ms": 0.0713,
+      "p95_ms": 0.0808
+    },
+    "mlkem768_keygen": {
+      "median_ms": 2.12,
+      "mean_ms": 2.119,
+      "p95_ms": 2.2936
+    },
+    "mlkem768_encaps": {
+      "median_ms": 2.7196,
+      "mean_ms": 2.7848,
+      "p95_ms": 3.1973
+    },
+    "mlkem768_decaps": {
+      "median_ms": 4.0025,
+      "mean_ms": 4.0106,
+      "p95_ms": 4.4187
+    },
+    "padme_pad_unpad": {
+      "median_ms": 0.0007,
+      "mean_ms": 0.0015,
+      "p95_ms": 0.0018
+    },
+    "pqxdh_initiate": {
+      "median_ms": 3.5132,
+      "mean_ms": 3.531,
+      "p95_ms": 3.777
+    },
+    "double_ratchet_roundtrip": {
+      "median_ms": 0.0247,
+      "mean_ms": 0.0264,
+      "p95_ms": 0.0278
+    },
+    "pq_sealed_sender_seal": {
+      "median_ms": 3.0402,
+      "mean_ms": 3.0675,
+      "p95_ms": 3.2941
+    },
+    "pq_sealed_sender_unseal": {
+      "median_ms": 4.1637,
+      "mean_ms": 4.1746,
+      "p95_ms": 4.7054
+    }
+  },
+  "sizes_bytes": {
+    "x25519_pubkey": 32,
+    "ed25519_pubkey": 32,
+    "ed25519_signature": 64,
+    "mlkem768_pubkey": 1184,
+    "mlkem768_ciphertext": 1088,
+    "pqxdh_initial_envelope_json": 3683,
+    "steady_state_ratchet_json": 421,
+    "pq_sealed_sender_4kb_json": 7221
+  }
+}

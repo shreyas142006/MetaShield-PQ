@@ -1,0 +1,350 @@
+{
+  "benchmark_version": "2.0.0",
+  "dataset_sha256": "e5d97a053c0ff549d82f94df537f1c4f91ab03149defa5d2c0dcae847a86b34d",
+  "activity_classes": [
+    "short_ack",
+    "casual_chat",
+    "urgent_incident_burst",
+    "code_snippet_share",
+    "periodic_heartbeat"
+  ],
+  "num_sessions": 300,
+  "sessions_per_class": 60,
+  "total_real_messages": 1658,
+  "train_test_split": "70/30 session-grouped (zero session overlap)",
+  "num_seeds": 5,
+  "random_guess_baseline": 0.2,
+  "max_entropy_bits": 2.3219,
+  "configs": {
+    "A": {
+      "config_id": "A",
+      "name": "Config A: Raw Hybrid PQXDH + Double Ratchet",
+      "short_label": "A: Raw E2EE",
+      "description": "Baseline post-quantum E2EE with no padding, plaintext sender header, and immediate forwarding.",
+      "padding_mode": "none",
+      "sealed_sender": false,
+      "constant_rate_chaff": false,
+      "mix_window_ms": 0,
+      "adversary_accuracy_heldout": 1.0,
+      "adversary_macro_f1_heldout": 1.0,
+      "five_seed_mean_accuracy": 1.0,
+      "five_seed_std_accuracy": 0.0,
+      "five_seed_mean_macro_f1": 1.0,
+      "five_seed_std_macro_f1": 0.0,
+      "sender_attribution_rate": 1.0,
+      "mi_size_bits": 2.3019,
+      "mi_packet_count_bits": 1.588,
+      "avg_wire_bytes_per_session": 3745.8,
+      "bandwidth_overhead_x": 1.0,
+      "mean_added_latency_ms": 0.0,
+      "heldout_confusion_matrix": [
+        [
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "heldout_per_class_recall": {
+        "short_ack": 1.0,
+        "casual_chat": 1.0,
+        "urgent_incident_burst": 1.0,
+        "code_snippet_share": 1.0,
+        "periodic_heartbeat": 1.0
+      }
+    },
+    "B": {
+      "config_id": "B",
+      "name": "Config B: + Padm\u00e9 Length Padding",
+      "short_label": "B: +Padm\u00e9",
+      "description": "Adds Padm\u00e9 padding (<=12% overhead, O(log log L) leakage) to hide exact plaintext lengths.",
+      "padding_mode": "padme",
+      "sealed_sender": false,
+      "constant_rate_chaff": false,
+      "mix_window_ms": 0,
+      "adversary_accuracy_heldout": 1.0,
+      "adversary_macro_f1_heldout": 1.0,
+      "five_seed_mean_accuracy": 1.0,
+      "five_seed_std_accuracy": 0.0,
+      "five_seed_mean_macro_f1": 1.0,
+      "five_seed_std_macro_f1": 0.0,
+      "sender_attribution_rate": 1.0,
+      "mi_size_bits": 1.8083,
+      "mi_packet_count_bits": 1.588,
+      "avg_wire_bytes_per_session": 4002.4,
+      "bandwidth_overhead_x": 1.07,
+      "mean_added_latency_ms": 0.0,
+      "heldout_confusion_matrix": [
+        [
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "heldout_per_class_recall": {
+        "short_ack": 1.0,
+        "casual_chat": 1.0,
+        "urgent_incident_burst": 1.0,
+        "code_snippet_share": 1.0,
+        "periodic_heartbeat": 1.0
+      }
+    },
+    "C": {
+      "config_id": "C",
+      "name": "Config C: + PQ Sealed Sender",
+      "short_label": "C: +Sealed",
+      "description": "Wraps envelopes in an ephemeral ML-KEM-768 + X25519 Sealed Sender shell so the relay never observes sender identity.",
+      "padding_mode": "padme",
+      "sealed_sender": true,
+      "constant_rate_chaff": false,
+      "mix_window_ms": 0,
+      "adversary_accuracy_heldout": 1.0,
+      "adversary_macro_f1_heldout": 1.0,
+      "five_seed_mean_accuracy": 1.0,
+      "five_seed_std_accuracy": 0.0,
+      "five_seed_mean_macro_f1": 1.0,
+      "five_seed_std_macro_f1": 0.0,
+      "sender_attribution_rate": 0.2,
+      "mi_size_bits": 0.6908,
+      "mi_packet_count_bits": 1.588,
+      "avg_wire_bytes_per_session": 17332.4,
+      "bandwidth_overhead_x": 4.63,
+      "mean_added_latency_ms": 0.0,
+      "heldout_confusion_matrix": [
+        [
+          18,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ],
+      "heldout_per_class_recall": {
+        "short_ack": 1.0,
+        "casual_chat": 1.0,
+        "urgent_incident_burst": 1.0,
+        "code_snippet_share": 1.0,
+        "periodic_heartbeat": 1.0
+      }
+    },
+    "D": {
+      "config_id": "D",
+      "name": "Config D: + Poisson Chaff & Mix Window",
+      "short_label": "D: +Chaff/Mix",
+      "description": "Shapes client emissions to a homogeneous Poisson schedule with decoy chaff packets and 400 ms mix batching.",
+      "padding_mode": "padme",
+      "sealed_sender": false,
+      "constant_rate_chaff": true,
+      "mix_window_ms": 400,
+      "adversary_accuracy_heldout": 0.8444,
+      "adversary_macro_f1_heldout": 0.8444,
+      "five_seed_mean_accuracy": 0.7978,
+      "five_seed_std_accuracy": 0.0267,
+      "five_seed_mean_macro_f1": 0.7968,
+      "five_seed_std_macro_f1": 0.0265,
+      "sender_attribution_rate": 1.0,
+      "mi_size_bits": 1.2151,
+      "mi_packet_count_bits": 0.2555,
+      "avg_wire_bytes_per_session": 10161.6,
+      "bandwidth_overhead_x": 2.71,
+      "mean_added_latency_ms": 1425.4,
+      "heldout_confusion_matrix": [
+        [
+          11,
+          0,
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "heldout_per_class_recall": {
+        "short_ack": 0.6111,
+        "casual_chat": 1.0,
+        "urgent_incident_burst": 1.0,
+        "code_snippet_share": 1.0,
+        "periodic_heartbeat": 0.6111
+      }
+    },
+    "E": {
+      "config_id": "E",
+      "name": "Config E: Full MetaShield-PQ Stack (Fixed-Cell + Sealed + Chaff + Mix)",
+      "short_label": "E: Full Stack",
+      "description": "Complete defense: uniform 4 KB cells, PQ Sealed Sender, Poisson cover traffic, and mix-window shuffling.",
+      "padding_mode": "fixed_cell",
+      "sealed_sender": true,
+      "constant_rate_chaff": true,
+      "mix_window_ms": 400,
+      "adversary_accuracy_heldout": 0.1556,
+      "adversary_macro_f1_heldout": 0.1538,
+      "five_seed_mean_accuracy": 0.1889,
+      "five_seed_std_accuracy": 0.0507,
+      "five_seed_mean_macro_f1": 0.1887,
+      "five_seed_std_macro_f1": 0.0538,
+      "sender_attribution_rate": 0.2,
+      "mi_size_bits": 0.0,
+      "mi_packet_count_bits": 0.1681,
+      "avg_wire_bytes_per_session": 124216.8,
+      "bandwidth_overhead_x": 33.16,
+      "mean_added_latency_ms": 1348.1,
+      "heldout_confusion_matrix": [
+        [
+          1,
+          3,
+          6,
+          6,
+          2
+        ],
+        [
+          4,
+          3,
+          0,
+          7,
+          4
+        ],
+        [
+          3,
+          2,
+          4,
+          6,
+          3
+        ],
+        [
+          2,
+          3,
+          5,
+          3,
+          5
+        ],
+        [
+          3,
+          2,
+          7,
+          3,
+          3
+        ]
+      ],
+      "heldout_per_class_recall": {
+        "short_ack": 0.0556,
+        "casual_chat": 0.1667,
+        "urgent_incident_burst": 0.2222,
+        "code_snippet_share": 0.1667,
+        "periodic_heartbeat": 0.1667
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      METASHIELD_ENV: ${METASHIELD_ENV:-production}
+      METASHIELD_ADMIN_KEY: ${METASHIELD_ADMIN_KEY:-change-me-before-production}
+      METASHIELD_REQUIRE_ADMIN_AUTH: ${METASHIELD_REQUIRE_ADMIN_AUTH:-1}
+      METASHIELD_QUEUE_MAX_SIZE: ${METASHIELD_QUEUE_MAX_SIZE:-1000}
+      METASHIELD_QUEUE_WORKERS: ${METASHIELD_QUEUE_WORKERS:-2}
+      METASHIELD_CORS_ORIGINS: ${METASHIELD_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+    ports:
+      - "8010:8010"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped

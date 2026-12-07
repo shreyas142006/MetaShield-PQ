@@ -1,0 +1,30 @@
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# Secrets / Env (keep .env.example tracked)
+.env
+.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Word lock files & versioned draft fallbacks
+~$*.docx
+docs/MetaShield-PQ_Report_v*.docx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
